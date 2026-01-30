@@ -1,0 +1,17 @@
+import { TaskManager } from "./task_manager_cli.js";
+
+const taskManager = new TaskManager({ type: "simple", id: "1", status: "todo", title: "Simple task 1" })
+taskManager.printTasks()
+taskManager.addTask({ type: "simple", id: "2", status: "in-progress", title: "Simple task 2"  })
+taskManager.addTask({ type: "simple", id: "3", status: "done", title: "Simple task 3"  })
+taskManager.addTask({type: "deadline", id: "4", status: "todo", title: "Deadline task 1", deadline: new Date() })
+taskManager.addTask({type: "deadline", id: "5", status: "in-progress", title: "Deadline task 2", deadline: new Date() })
+taskManager.printTasks()
+const inProgressTasks = taskManager.getTasksByStatus("in-progress")
+TaskManager.printTasks(inProgressTasks)
+let currentTasks = taskManager.getTasks()
+currentTasks.push({ type: "simple", id: "6", status: "todo", title: "Simple task 6" })
+console.log("> Own Tasks:")
+taskManager.printTasks()
+console.log("> Current Tasks:")
+TaskManager.printTasks(currentTasks)
