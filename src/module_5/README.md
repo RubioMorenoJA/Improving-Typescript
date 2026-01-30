@@ -1,4 +1,43 @@
 # Módulo 5: Funciones Avanzadas y Sobrecarga
+En C++ y Java, la sobrecarga de funciones (overloading) consiste en escribir la misma función varias veces con distintos argumentos. En TypeScript/JavaScript, solo puede existir una implementación de la función en runtime. Por tanto, la sobrecarga en TS es meramente una "capa de documentación" para el compilador.
+
+## Objetivos de aprendizaje
+- Implementar Sobrecarga de Funciones correctamente.
+- Entender los Rest Parameters y el operador Spread.
+- Diferenciar la sobrecarga en TS vs Java/C++.
+
+### 5.1. Sobrecarga de Funciones (The TS Way)
+
+Debes declarar las "firmas" (signatures) y luego una única implementación compatible con todas ellas.
+```Typescript
+// Firmas (Signatures) - Lo que el usuario ve
+function makeDate(timestamp: number): Date;
+function makeDate(m: number, d: number, y: number): Date;
+
+// Implementación (Solo una) - Debe cubrir todos los casos anteriores
+function makeDate(mOrTimestamp: number, d?: number, y?: number): Date {
+  if (d !== undefined && y !== undefined) {
+    return new Date(y, mOrTimestamp, d);
+  } else {
+    return new Date(mOrTimestamp);
+  }
+}
+
+makeDate(12345678); // OK
+makeDate(5, 5, 2023); // OK
+// makeDate(5, 5); // ❌ ERROR: No hay firma que acepte 2 parámetros
+```
+
+### 5.2. Rest Parameters (Operador `...`)
+
+A diferencia de los `args[]` de Java, TS permite tipar arrays de argumentos variables de forma muy precisa.
+```Typescript
+function sumAll(message: string, ...numbers: number[]): string {
+    const total = numbers.reduce((acc, n) => acc + n, 0);
+    return `${message}: ${total}`;
+}
+```
+
 ## Ejercicios Prácticos (Módulo 5)
 
 ### Ejercicio 1: 
